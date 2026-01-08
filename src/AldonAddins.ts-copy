@@ -1,0 +1,4 @@
+import vscode, { l10n } from 'vscode';
+// TODO: Figure out what the active profile is.  It comes from the connection settings.  Use its name to also find the actual profile name for later. 
+// TODO: Find the custom variables through the connection settings.
+// TODO: Alter or set the custom variables for user running this command

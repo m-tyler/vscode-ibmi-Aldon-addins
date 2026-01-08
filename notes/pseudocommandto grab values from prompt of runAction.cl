@@ -1,0 +1,11 @@
+LMI_REL_IDLIBS( ${IDLIBS|List of PDN libraries for PCR |} )
+LMI_REL_IDLIB(${IDLIB|A PDN library name for PCR |} )
+REL(${REL|Aldon Application Release|BASE,BASE30,CVTBASE,DEVBASE,D1CVT,D1DTS,D1SYS,D1WFI,D2CVT,D2DTS,D2SYS,D2WFI,EXITS,RIMS,SYSBASE,TEST})
+PCR(${PCR|Text string of project ID in form of PCRXXXXXvv|PCR})
+NUMPCR(${NUMPCR|PCR number for actions that need only the number in form of XXXXXvv|XXXXXvv})
+PROFILENAME() -- fill out in code
+
+ACMSPROMOT OBJ((${SRCF|Source file|&OPENSPF} (${SRCM|Source member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL})
+
+
+ACMSDLTOBJ REL(${GRP|Product Group|WAREMART,WINCO}/${APP|Application|GENERAL,DATATECH,CONVERSION,DEVELOP,SYSTEM,TEST }/${REL|Application Release|&REL,BASE,BASE30,CVTBASE,DEVBASE,D1CVT,D1DTS,D1SYS,D1WFI,D2CVT,D2DTS,D2SYS,D2WFI,EXITS,RIMS,SYSBASE,TEST}) OBJNAME(&OPENMBR) OBJTYPE(&OPENSPF) ENV(${DVP|Delete from Environment|DVP,ITG,QUA})   

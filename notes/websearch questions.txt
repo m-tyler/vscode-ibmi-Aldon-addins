@@ -1,0 +1,2 @@
+typescript looping through one array to find values in 2nd array an 2nd array elements are objects. 
+Then I need to update found 2nd array object if no value or add new 2nd array element with object.
