@@ -154,48 +154,21 @@ async function duplicateAction() {
 // const globalActions: GlobalActions[] = [
 const globalActions: Action[] = [
   {
+    "command": "SAMPLE TEXT('This should be the only action shown.')",
+    "environment": "ile",
+    "name": "Sample Command for Testing ",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "CLLE"
     ],
-    "environment": "ile",
-    "name": "Sample Command for Testing ",
-    "command": "SAMPLE TEXT('This should be the only action shown.')",
-    "refresh": "no",
     "runOnProtected": false
   },
   {
-    "type": "member",
-    "extensions": [
-      "SQL",
-      "DSPF",
-      "PRTF",
-      "RPGLE",
-      "SQLRPGLE",
-      "CLLE",
-      "CLP",
-      "PF",
-      "LF",
-      "CMD"
-    ],
+    "command": "?WBUILD OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(*NO)",
     "environment": "ile",
     "name": "WBUILD:",
-    "command": "?WBUILD OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(*NO)",
     "refresh": "no",
-    "runOnProtected": true
-  },
-  {
-    "type": "member",
-    "extensions": [
-      "GLOBAL"
-    ],
-    "environment": "ile",
-    "name": "WBUILD: (CMS)",
-    "command": "WBUILD OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(*YES)",
-    "refresh": "no",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "SQL",
@@ -209,255 +182,283 @@ const globalActions: Action[] = [
       "LF",
       "CMD"
     ],
-    "environment": "ile",
-    "name": "WBUILD: - Prompt💬",
-    "command": "WBUILD OBJ(${OBJL|Object Libray|&OPENLIB}/${OBJN|Object Name|&OPENMBR}) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(${USECMS|Create using CMS product|*NO,*YES})",
-    "refresh": "no",
     "runOnProtected": true
   },
   {
+    "command": "WBUILD OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(*YES)",
+    "environment": "ile",
+    "name": "WBUILD: (CMS)",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "WBUILD OBJ(${OBJL|Object Libray|&OPENLIB}/${OBJN|Object Name|&OPENMBR}) SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) DBGVIEW(*SOURCE) OPTION(*EVENTF) USECMS(${USECMS|Create using CMS product|*NO,*YES})",
+    "environment": "ile",
+    "name": "WBUILD: - Prompt💬",
+    "refresh": "no",
+    "type": "member",
+    "extensions": [
+      "SQL",
+      "DSPF",
+      "PRTF",
+      "RPGLE",
+      "SQLRPGLE",
+      "CLLE",
+      "CLP",
+      "PF",
+      "LF",
+      "CMD"
+    ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSPROMOT OBJ((&OPENSPF (&OPENMBR))) IDLIB(&LMI_REL_IDLIB) ENV(DVP) COMMENT('') FAILURE(*STOP)",
     "environment": "ile",
     "name": "🚀ACMS: 🔼Check In :",
-    "command": "ACMSPROMOT OBJ((&OPENSPF (&OPENMBR))) IDLIB(&LMI_REL_IDLIB) ENV(DVP) COMMENT('') FAILURE(*STOP)",
     "refresh": "browser",
+    "type": "member",
+    "extensions": [
+      "GLOBAL"
+    ],
     "runOnProtected": false
   },
   {
-    "type": "member",
-    "extensions": [
-      "GLOBAL"
-    ],
+    "command": "ACMSCHKOUT OBJ((${SPF|Check out source file|&OPENSPF} (${MBR|Check out member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) DVP(${DVPR|Check out developer|&CURLIB}) SBMJOB(*IFONLINE) REPLACE(${REPLACE|Replace existing source/object(*NO or *YES)|*NO,*YES}) EMGCHK(${EMGCHK|Emergency checkout(*NO or *YES)|*NO,*YES})",
     "environment": "ile",
     "name": "🚀ACMS: 🔽Check Out : - Prompt 💬",
-    "command": "ACMSCHKOUT OBJ((${SPF|Check out source file|&OPENSPF} (${MBR|Check out member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) DVP(${DVPR|Check out developer|&CURLIB}) SBMJOB(*IFONLINE) REPLACE(${REPLACE|Replace existing source/object(*NO or *YES)|*NO,*YES}) EMGCHK(${EMGCHK|Emergency checkout(*NO or *YES)|*NO,*YES})",
     "refresh": "filter",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSCHKOUT OBJ(((${OBJ|Objects to be checked out|*PROJECT}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) DVP(${DVPR|Check out developer|&CURLIB}) SBMJOB(*IFONLINE) REPLACE(${REPLACE|Replace existing source/object(*NO or *YES)|*NO,*YES}) EMGCHK(${EMGCHK|Emergency checkout(*NO or *YES)|*NO,*YES})",
     "environment": "ile",
     "name": "🚀ACMS: 🔽Check Out : Project - Prompt 💬",
-    "command": "ACMSCHKOUT OBJ(((${OBJ|Objects to be checked out|*PROJECT}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) DVP(${DVPR|Check out developer|&CURLIB}) SBMJOB(*IFONLINE) REPLACE(${REPLACE|Replace existing source/object(*NO or *YES)|*NO,*YES}) EMGCHK(${EMGCHK|Emergency checkout(*NO or *YES)|*NO,*YES})",
     "refresh": "browser",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSPROMOT OBJ((${SRCF|Source file|&OPENSPF} (${SRCM|Source member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL})",
     "environment": "ile",
     "name": "🚀ACMS: 🔼Check In : - Prompt💬",
-    "command": "ACMSPROMOT OBJ((${SRCF|Source file|&OPENSPF} (${SRCM|Source member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL})",
     "refresh": "no",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSPROMOT OBJ((${SRCF|Source file|&OPENSPF} (${SRCM|Source member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|ITG,DVP,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) ",
     "environment": "ile",
     "name": "🚀ACMS: ⏫Push to (Q) environment - Prompt💬",
-    "command": "ACMSPROMOT OBJ((${SRCF|Source file|&OPENSPF} (${SRCM|Source member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|ITG,DVP,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) ",
     "refresh": "browser",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSCREATE OBJ((&OPENSPF (${MBR|Check out member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) SBMJOB(${SBMJOB|Submit Create action|*NO,*YES}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT})",
     "environment": "ile",
     "name": "🚀ACMS: ⏺️ Create : Object - Prompt 💬",
-    "command": "ACMSCREATE OBJ((&OPENSPF (${MBR|Check out member|&OPENMBR}))) IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) SBMJOB(${SBMJOB|Submit Create action|*NO,*YES}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT})",
     "refresh": "no",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
-    "environment": "ile",
-    "name": "🚀ACMS: 🔼Check In : Project - Prompt💬",
+    "runOnProtected": true
+  },
+  {
     "command": "ACMSPROMOT OBJ((*PROJECT)) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL})",
-    "refresh": "filter",
-    "runOnProtected": true
-  },
-  {
-    "type": "object",
-    "extensions": [
-      "GLOBAL"
-    ],
     "environment": "ile",
     "name": "🚀ACMS: 🔼Check In : Project - Prompt💬",
-    "command": "ACMSPROMOT OBJ((*PROJECT)) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS,*NONE}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL}) REL(${REL|For multiple releases use *PROJECT|*IDLIB,*PROJECT,*USERDFT})",
     "refresh": "filter",
+    "type": "member",
+    "extensions": [
+      "GLOBAL"
+    ],
     "runOnProtected": true
   },
   {
+    "command": "ACMSPROMOT OBJ((*PROJECT)) IDLIB(${IDLIB|Identifying Library|&LMI_REL_IDLIBS,*NONE}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) COMMENT(${CMT|Comment|''}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) LEAVERES(${LEAVRRES|Leave resident|*NONE,*DEP,*ALL}) REL(${REL|For multiple releases use *PROJECT|*IDLIB,*PROJECT,*USERDFT})",
+    "environment": "ile",
+    "name": "🚀ACMS: 🔼Check In : Project - Prompt💬",
+    "refresh": "filter",
     "type": "object",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSCREATE OBJ(${PROJECT|Create objects for project|*PROJECT})  IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,*NONE}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) SBMJOB(${SBMJOB|Submit Create action|*NO,*YES}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) \nREL(${REL|For multiple releases use *PROJECT|*IDLIB,*PROJECT,*USERDFT})",
     "environment": "ile",
     "name": "🚀ACMS: ⏺️ Create : Project - Prompt 💬",
-    "command": "ACMSCREATE OBJ(${PROJECT|Create objects for project|*PROJECT})  IDLIB(${IDLIB|Identifying Relase LIbrary|&LMI_REL_IDLIBS,*NONE}) PROJECT(${PCR|Pcr Project|&PCR}) ENV(${ENV|From Environment|DVP,ITG,QUA,PDN}) SBMJOB(${SBMJOB|Submit Create action|*NO,*YES}) FAILURE(${FAILURE|Stop on failure(*STOP or *CONT)|*STOP,*CONT}) \nREL(${REL|For multiple releases use *PROJECT|*IDLIB,*PROJECT,*USERDFT})",
     "refresh": "no",
-    "runOnProtected": true
-  },
-  {
-    "type": "member",
+    "type": "object",
     "extensions": [
       "GLOBAL"
     ],
+    "runOnProtected": true
+  },
+  {
+    "command": "ACMSDLTOBJ REL(${GRP|Product Group|WAREMART,WINCO}/${APP|Application|GENERAL,DATATECH,CONVERSION,DEVELOP,SYSTEM,TEST }/${REL|Application Release|&REL,BASE,BASE30,CVTBASE,DEVBASE,D1CVT,D1DTS,D1SYS,D1WFI,D2CVT,D2DTS,D2SYS,D2WFI,EXITS,RIMS,SYSBASE,TEST}) OBJNAME(&OPENMBR) OBJTYPE(&OPENSPF) ENV(${DVP|Delete from Environment|DVP,ITG,QUA})   ",
     "environment": "ile",
     "name": "🚀ACMS: ❌ CANCEL Check out - Prompt💬",
-    "command": "ACMSDLTOBJ REL(${GRP|Product Group|WAREMART,WINCO}/${APP|Application|GENERAL,DATATECH,CONVERSION,DEVELOP,SYSTEM,TEST }/${REL|Application Release|&REL,BASE,BASE30,CVTBASE,DEVBASE,D1CVT,D1DTS,D1SYS,D1WFI,D2CVT,D2DTS,D2SYS,D2WFI,EXITS,RIMS,SYSBASE,TEST}) OBJNAME(&OPENMBR) OBJTYPE(&OPENSPF) ENV(${DVP|Delete from Environment|DVP,ITG,QUA})   ",
     "refresh": "no",
-    "runOnProtected": true
-  },
-  {
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
-    "environment": "ile",
-    "name": "🚀ACMS:✅➕ Add Object - Prompt💬",
-    "command": "ACMSADDOBJ OBJNAME(${OBJ|Object Name|&OPENMBR}) OBJTYPE(${OBJTYPE|Object Type|,*PGM,*FILE,*SRCMBR,*FUNCTN,*PROC,*TABLE,*VIEW,*INDEX,*ALIAS,*VAR,*SEQUENC,*TRIGGER,*TYPE,*CMD, *MODULE,*SRVPGM}) OBJATTR(${OBJATR|Object Attribute|&EXT}) OBJEXTA(${EXTATR|Extended Attributes|,ILE,BND,SQL,EXT,OPM}) OBJTEXT('${OBJTXT|Object Text|}') IDLIB(${IBLIB|Identifying Library|&LMI_REL_IDLIBS,*NONE}) SRCFNAME(${SRCPF|Source file|&OPENSPF,*NONE}) SRCMNAME(${SRCM|Object Name|&OPENMBR,*OBJNAME}) REQEXIST(${REQEXIST|Require existence|*NO,*YES}) DVP(${DVPR|Developer|&USERNAME,*USERDFT}) PROJECT(${PRJ|Project (PCR#####VV,*NONE,*USRDFT)|&PCR}) SOURCEOPT(${SRCOPT|Source based object|*YES, *NO, *PSEUDO}) FUNCNAME(${SQLFNC|SQL Function (name,*OBJNAME)|}) PROCNAME(${SQLPRC|SQL Procedure (name,*OBJNAME)|})",
-    "refresh": "no",
     "runOnProtected": true
   },
   {
+    "command": "ACMSADDOBJ OBJNAME(${OBJ|Object Name|&OPENMBR}) OBJTYPE(${OBJTYPE|Object Type|,*PGM,*FILE,*SRCMBR,*FUNCTN,*PROC,*TABLE,*VIEW,*INDEX,*ALIAS,*VAR,*SEQUENC,*TRIGGER,*TYPE,*CMD, *MODULE,*SRVPGM}) OBJATTR(${OBJATR|Object Attribute|&EXT}) OBJEXTA(${EXTATR|Extended Attributes|,ILE,BND,SQL,EXT,OPM}) OBJTEXT('${OBJTXT|Object Text|}') IDLIB(${IBLIB|Identifying Library|&LMI_REL_IDLIBS,*NONE}) SRCFNAME(${SRCPF|Source file|&OPENSPF,*NONE}) SRCMNAME(${SRCM|Object Name|&OPENMBR,*OBJNAME}) REQEXIST(${REQEXIST|Require existence|*NO,*YES}) DVP(${DVPR|Developer|&USERNAME,*USERDFT}) PROJECT(${PRJ|Project (PCR#####VV,*NONE,*USRDFT)|&PCR}) SOURCEOPT(${SRCOPT|Source based object|*YES, *NO, *PSEUDO}) FUNCNAME(${SQLFNC|SQL Function (name,*OBJNAME)|}) PROCNAME(${SQLPRC|SQL Procedure (name,*OBJNAME)|})",
+    "environment": "ile",
+    "name": "🚀ACMS:✅➕ Add Object - Prompt💬",
+    "refresh": "no",
+    "type": "member",
+    "extensions": [
+      "GLOBAL"
+    ],
+    "runOnProtected": true
+  },
+  {
+    "command": "cpyf fromfile(${FL|From File Library|&LIBRARY}/${FM|From File|&NAME}) tofile(${TL|To File Library|&USERNAME,*LIBL}/${TOFILE|To file|&NAME}) MBROPT(${MBROPT|Member option(*REPLACE, *ADD)|*REPLACE}) FROMRCD(1) FMTOPT(${FMTOPT|Format option (*MAP, *DROP, *NOCHK)|*MAP *DROP}) ERRLVL(${ERRLVL|Error level (Number, *NOMAX)|0})",
+    "environment": "ile",
+    "name": "Copy data ",
     "type": "object",
     "extensions": [
       "PF"
     ],
-    "environment": "ile",
-    "name": "Copy data ",
-    "command": "cpyf fromfile(${FL|From File Library|&LIBRARY}/${FM|From File|&NAME}) tofile(${TL|To File Library|&USERNAME,*LIBL}/${TOFILE|To file|&NAME}) MBROPT(${MBROPT|Member option(*REPLACE, *ADD)|*REPLACE}) FROMRCD(1) FMTOPT(${FMTOPT|Format option (*MAP, *DROP, *NOCHK)|*MAP *DROP}) ERRLVL(${ERRLVL|Error level (Number, *NOMAX)|0})",
     "deployFirst": false
   },
   {
+    "command": "MOVM FROMFILE(${FL|From library|&OPENLIB}/${FF|From source file|&OPENSPF})  TOFILE(${TL|To library|&OPENLIB}/${TF|To source file|&OPENSPF}) FROMMBR(&OPENMBR) TOMBR(${TM|To Member name|*FROMMBR,&OPENMBR}) REPLACE(${RPLC|Replace existing TOMBR|*NO,*YES})  ALWLONGTO(${ALWLNG|Allow longer to source files|*YES,*NO})",
+    "environment": "ile",
+    "name": "TAA: MOVM - Prompt💬",
     "type": "member",
     "extensions": [
       "GLOBAL"
-    ],
-    "environment": "ile",
-    "name": "TAA: MOVM - Prompt💬",
-    "command": "MOVM FROMFILE(${FL|From library|&OPENLIB}/${FF|From source file|&OPENSPF})  TOFILE(${TL|To library|&OPENLIB}/${TF|To source file|&OPENSPF}) FROMMBR(&OPENMBR) TOMBR(${TM|To Member name|*FROMMBR,&OPENMBR}) REPLACE(${RPLC|Replace existing TOMBR|*NO,*YES})  ALWLONGTO(${ALWLNG|Allow longer to source files|*YES,*NO})"
+    ]
   },
   {
+    "command": "?CRTSQLRPGI OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) OBJTYPE(*MODULE) CLOSQLCSR(*ENDMOD) OPTION(*EVENTF) DBGVIEW(*SOURCE)  ",
+    "environment": "ile",
+    "name": "Create SQL ILE RPG `MODULE` (CRTSQLRPGI)",
     "type": "member",
     "extensions": [
       "SQLRPGLE"
-    ],
-    "environment": "ile",
-    "name": "Create SQL ILE RPG `MODULE` (CRTSQLRPGI)",
-    "command": "?CRTSQLRPGI OBJ(&OPENLIB/&OPENMBR) SRCFILE(&OPENLIB/&OPENSPF) OBJTYPE(*MODULE) CLOSQLCSR(*ENDMOD) OPTION(*EVENTF) DBGVIEW(*SOURCE)  "
+    ]
   },
   {
+    "command": "WADDMODMRK SRCFILE(${SRCL|LIbrary|&OPENLIB}/${SRCPF|Source file|&OPENSPF}) MBR(${MBR|Member|&OPENMBR}) PCR(${PCR|PCR Number|&NUMPCR}) DESC(${DESC|Description|*PCR,*ALDON,})",
+    "environment": "ile",
+    "name": "W: ADD Mod Mark",
     "type": "member",
     "extensions": [
       "GLOBAL"
-    ],
-    "environment": "ile",
-    "name": "W: ADD Mod Mark",
-    "command": "WADDMODMRK SRCFILE(${SRCL|LIbrary|&OPENLIB}/${SRCPF|Source file|&OPENSPF}) MBR(${MBR|Member|&OPENMBR}) PCR(${PCR|PCR Number|&NUMPCR}) DESC(${DESC|Description|*PCR,*ALDON,})"
+    ]
   },
   {
+    "command": "SBMJOB CMD(PGMT#2/JCRPRTF RPGMBR(&OPENMBR) RPGSRCFIL(&OPENLIB/&OPENSPF) PRTFMBR(&OPENMBRPR) PRTFSRCFIL(&OPENLIB/QDDSSRC) ) JOB(JCRPRTF) ",
+    "environment": "ile",
+    "name": "🪀JCRCMDS: Extract PRTF from O-SPECS",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "RPGLE",
       "RPG"
     ],
-    "environment": "ile",
-    "name": "🪀JCRCMDS: Extract PRTF from O-SPECS",
-    "command": "SBMJOB CMD(PGMT#2/JCRPRTF RPGMBR(&OPENMBR) RPGSRCFIL(&OPENLIB/&OPENSPF) PRTFMBR(&OPENMBRPR) PRTFSRCFIL(&OPENLIB/QDDSSRC) ) JOB(JCRPRTF) ",
-    "refresh": "no",
     "runOnProtected": true
-  }, {
-    "type": "member",
-    "extensions": [
-      "GLOBAL"
-    ],
+  },
+  {
+    "command": "ADDPFM FILE(&CURLIB/${SRCF|Source file (10)|}) MBR(${MBR|Member name (10)|}) TEXT(${TXT|Member text|}) SRCTYPE(${TYPE|Member type|})      ",
     "environment": "ile",
     "name": "ADD member to DVP",
-    "command": "ADDPFM FILE(&CURLIB/${SRCF|Source file (10)|}) MBR(${MBR|Member name (10)|}) TEXT(${TXT|Member text|}) SRCTYPE(${TYPE|Member type|})      "
+    "type": "member",
+    "extensions": [
+      "GLOBAL"
+    ]
   },
   {
+    "command": "?SNDNETF FILE(&OPENLIB/&OPENSPF) TOUSRID((&USERNAME BOISE01)) MBR(&OPENMBR)",
+    "environment": "ile",
+    "name": "🚚 SNDNETF to production",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
-    "environment": "ile",
-    "name": "🚚 SNDNETF to production",
-    "command": "?SNDNETF FILE(&OPENLIB/&OPENSPF) TOUSRID((&USERNAME BOISE01)) MBR(&OPENMBR)",
-    "refresh": "no",
     "runOnProtected": true
   },
   {
+    "command": "?SAVRSTOBJ OBJ(&NAME) LIB(&LIBRARY) OBJTYPE(*&TYPE) RMTLOCNAME(BOISE01)",
+    "environment": "ile",
+    "name": "🚚 SAVRSTOBJ TO BOISE01",
+    "refresh": "no",
     "type": "object",
     "extensions": [
       "GLOBAL"
     ],
-    "environment": "ile",
-    "name": "🚚 SAVRSTOBJ TO BOISE01",
-    "command": "?SAVRSTOBJ OBJ(&NAME) LIB(&LIBRARY) OBJTYPE(*&TYPE) RMTLOCNAME(BOISE01)",
-    "refresh": "no",
     "runOnProtected": true
   },
   {
+    "command": "? call PARM(&OPENLIB) PGM(&OPENMBRspu)",
+    "environment": "ile",
+    "name": "🚧 ⏺️ CREATE SP OBJECT",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "RPGLE",
       "RPG",
       "SQLRPGLE"
     ],
-    "environment": "ile",
-    "name": "🚧 ⏺️ CREATE SP OBJECT",
-    "command": "? call PARM(&OPENLIB) PGM(&OPENMBRspu)",
-    "refresh": "no",
     "runOnProtected": true
   },
   {
+    "command": "RUNSQLSTM SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) COMMIT(*NONE) MARGINS(*SRCFILE)",
+    "environment": "ile",
+    "name": "🛠🧱✅Create SQL Object",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "SQL"
     ],
-    "environment": "ile",
-    "name": "🛠🧱✅Create SQL Object",
-    "command": "RUNSQLSTM SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) COMMIT(*NONE) MARGINS(*SRCFILE)",
-    "refresh": "no",
     "runOnProtected": false
   },
   {
+    "command": "?PRTRPGPRT SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) SUMMARY(*NO) OUTPUT(*PRINT) PRTFILE(qsysprt)",
+    "environment": "ile",
+    "name": "🚸HAWKEYE: Print RPG Report spacing",
     "type": "member",
     "extensions": [
       "GLOBAL"
     ],
-    "environment": "ile",
-    "name": "🚸HAWKEYE: Print RPG Report spacing",
-    "command": "?PRTRPGPRT SRCFILE(&OPENLIB/&OPENSPF) SRCMBR(&OPENMBR) SUMMARY(*NO) OUTPUT(*PRINT) PRTFILE(qsysprt)",
     "runOnProtected": true
   },
   {
+    "command": "STRJRNPF FILE(&OPENLIB/&OPENMBR) JRN(&OPENLIB/TSTJRN) IMAGES(*BOTH) OMTJRNE(*OPNCLO)",
+    "environment": "ile",
+    "name": "Start Journalling ",
+    "refresh": "no",
     "type": "member",
     "extensions": [
       "SQL"
     ],
-    "environment": "ile",
-    "name": "Start Journalling ",
-    "command": "STRJRNPF FILE(&OPENLIB/&OPENMBR) JRN(&OPENLIB/TSTJRN) IMAGES(*BOTH) OMTJRNE(*OPNCLO)",
-    "refresh": "no",
     "runOnProtected": false
-  },
+  }
 ];
