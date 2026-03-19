@@ -2,7 +2,7 @@
   "name": "vscode-ibmi-winco-addins",
   "displayName": "WinCo-Addins",
   "description": "WinCo add-ins, commands to enhance use of Code for i with Aldon additions",
-  "version": "0.0.3-dev",
+  "version": "0.0.4",
   "preview": true,
   "license": "MIT",
   "engines": {
@@ -49,7 +49,7 @@
       "view/title": [],
       "WinCo-Addins.Tools.menu": [],
       "view/item/context": [],
-      "commandPalette": []
+      "commandPalette": [{"command": "WinCo-Addins.addUpdateCustomActions","when":"never"}]
     },
     "customEditors": [],
     "commands": [
